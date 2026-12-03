@@ -139,6 +139,29 @@ button.ghost { background: transparent; color: var(--foam); border: 1px solid va
 .tide-rows .bar i { display: block; height: 100%; background: var(--tide); }
 .tide-rows .now { color: var(--lamp); }
 
+.wall-segments, .wall-joints { list-style: none; margin: 0; padding: 0; }
+.wall-segments li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(200, 228, 212, 0.08);
+}
+.wall-segments li.shot b { color: var(--foam); }
+.wall-segments li div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wall-segments small, .wall-joints small { color: #b7c9c0; font-size: 12px; }
+.wall-segments .meta.muted { color: #8aa097; }
+.hint.warn { color: var(--lamp); }
+.wall-joints li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(200, 228, 212, 0.12);
+  font-size: 13px;
+}
+
 @media (max-width: 960px) {
   .workspace { grid-template-columns: 1fr; }
   .mast { flex-direction: column; align-items: start; }

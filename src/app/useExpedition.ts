@@ -12,6 +12,7 @@ import { nextTick, tideHeight } from '../features/tide';
 import { cutSilt, fillChannel, probeAt } from '../features/survey';
 import { dropItem, equipTool, stashAtCamp, startingTools, takeItem, washAway } from '../features/gear';
 import { nextUnlock, persist, recordFind, restore, startingRelics, wallFixes, wipe } from '../features/archive';
+import { shootWallSegment } from '../features/wall';
 import { clone } from '../shared/geometry';
 import { pushLog } from '../shared/document';
 import type { Expedition } from '../shared/types';
@@ -33,11 +34,20 @@ function fresh(): Expedition {
     weightLimit: 6,
     finds: [],
     log: ['盐门修道院，退潮窗口刚打开。唱诗班在西厢。'],
+    wallShots: [],
+    wallStitched: false,
   };
 }
 
+function migrated(saved: Expedition): Expedition {
+  return { ...saved, wallShots: saved.wallShots ?? [], wallStitched: saved.wallStitched ?? false };
+}
+
 export function useExpedition() {
-  const [doc, setDoc] = useState<Expedition>(() => restore() ?? fresh());
+  const [doc, setDoc] = useState<Expedition>(() => {
+    const saved = restore();
+    return saved ? migrated(saved) : fresh();
+  });
   const height = useMemo(() => tideHeight(doc.tick), [doc.tick]);
   const waitBlock = wouldFloodPlayer(doc, tideHeight(doc.tick + 1))
     ? '下一拍会淹没站位，先撤到高处。'
@@ -117,6 +127,25 @@ export function useExpedition() {
     }
     if (command.type === 'drop') {
       commit(dropItem(doc, command.id), '放到脚下。');
+      return;
+    }
+    if (command.type === 'shoot') {
+      const result = shootWallSegment(doc, command.segmentId);
+      if (result.error) {
+        commit(pushLog(doc, result.error));
+        return;
+      }
+      const shot = result.shot;
+      if (!shot) {
+        commit(doc);
+        return;
+      }
+      const note = `北墙 ${shot.segment} 段入档：第 ${shot.tick + 1} 拍、潮高 ${shot.height} 格、墙面${shot.wetness === 'wet' ? '湿，缝偏宽一格' : '干'}。`;
+      if (result.stitched) {
+        commit(result.doc, `${note} 三段接成校正缝图，湿膜虚缝已剔除，下一处勘探点已避开沙坎点亮。`);
+        return;
+      }
+      commit(result.doc, note);
       return;
     }
     const result = stashAtCamp(doc);

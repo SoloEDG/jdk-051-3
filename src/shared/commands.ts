@@ -8,6 +8,7 @@ export type Command =
   | { type: 'take'; id: string }
   | { type: 'stash' }
   | { type: 'drop'; id: string }
+  | { type: 'shoot'; segmentId: number }
   | { type: 'reset' };
 
 export function describe(command: Command): string {
@@ -30,6 +31,8 @@ export function describe(command: Command): string {
       return '在营地卸货';
     case 'drop':
       return `放下 ${command.id}`;
+    case 'shoot':
+      return `拍北墙第 ${command.segmentId} 段`;
     case 'reset':
       return '重开本次探险';
   }

@@ -51,6 +51,24 @@ export interface Find {
   clue: string;
 }
 
+export type WallWetness = 'dry' | 'wet';
+
+export interface WallShot {
+  segment: 1 | 2 | 3;
+  tick: number;
+  height: number;
+  wetness: WallWetness;
+}
+
+export interface WallJoint {
+  x: number;
+  y: number;
+  segment: 1 | 2 | 3;
+  tick: number;
+  height: number;
+  wetness: WallWetness;
+}
+
 export interface Expedition {
   version: 1;
   width: number;
@@ -65,6 +83,8 @@ export interface Expedition {
   weightLimit: number;
   finds: Find[];
   log: string[];
+  wallShots: WallShot[];
+  wallStitched: boolean;
 }
 
 export const STORAGE_KEY = 'jdk051-saltgate';

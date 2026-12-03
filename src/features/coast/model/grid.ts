@@ -3,7 +3,7 @@ import type { Cell, Expedition, Kind } from '../../../shared/types';
 const LAYOUT = [
   '^^CC^^^^^^^^',
   '^..........^',
-  '^.##....##.^',
+  '^.##.##.##.^',
   '^.sRR..RRs.^',
   '^.=.......=^',
   '^..........^',

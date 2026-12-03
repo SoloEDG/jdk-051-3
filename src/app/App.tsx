@@ -4,6 +4,7 @@ import { TideGauge, TidePanel } from '../features/tide';
 import { SurveyPanel } from '../features/survey';
 import { GearPanel } from '../features/gear';
 import { ArchivePanel } from '../features/archive';
+import { WallPanel } from '../features/wall';
 import { useExpedition } from './useExpedition';
 
 export function App() {
@@ -50,6 +51,7 @@ export function App() {
         </div>
         <aside className="dock">
           <TidePanel tick={doc.tick} onWait={() => apply({ type: 'wait' })} blocked={waitBlock} />
+          <WallPanel doc={doc} onShoot={segmentId => apply({ type: 'shoot', segmentId })} />
           <SurveyPanel
             doc={doc}
             height={height}
